@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-fsome"
+version = "1.0.0"
+description = "LangChain tools for FSOME: search and enrich B2B contacts and companies, and read funding, leadership and news signals."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "FSOME Team", email = "support@fsome.com" }]
+keywords = ["langchain", "fsome", "b2b", "contacts", "enrichment", "sales", "agents"]
+classifiers = ["Programming Language :: Python :: 3", "Intended Audience :: Developers", "Topic :: Software Development :: Libraries"]
+dependencies = ["langchain-core>=0.3,<2", "httpx>=0.27,<1", "pydantic>=2.7,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.urls]
+Homepage = "https://fsome.com"
+Documentation = "https://fsome.com/api-docs"
+Repository = "https://github.com/Fsome-com/langchain-fsome"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_fsome"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
